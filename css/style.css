@@ -315,6 +315,7 @@ td b { font: 900 22px var(--f-display); }
 /* ---------- Partners: handwritten list ---------- */
 .partners { display: flex; flex-wrap: wrap; gap: 6px 0; list-style: none; padding: 0; margin: 0; font: 700 30px/1.4 var(--f-hand); }
 .partners li:not(:last-child)::after { content: "✶"; color: var(--rust); margin: 0 14px; font-size: 18px; vertical-align: middle; }
+@media (max-width: 640px) { .partners { flex-direction: column; font-size: 26px; } .partners li:not(:last-child)::after { content: none; } .partners li::before { content: "✶"; color: var(--rust); margin-inline-end: 12px; font-size: 16px; vertical-align: middle; } }
 
 /* ---------- Contact ---------- */
 .cta { display: grid; grid-template-columns: 6fr 5fr; gap: 72px; align-items: start; }
