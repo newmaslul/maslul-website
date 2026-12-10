@@ -656,6 +656,8 @@ html.a11y-contrast img, html.a11y-contrast video { background-color: transparent
 .lang { display: flex; align-items: center; gap: 6px; flex-shrink: 0; font-weight: 700; font-size: 16px; white-space: nowrap; }
 .lang__cur { color: var(--muted); }
 .lang__sep { color: var(--muted); opacity: .6; }
+/* a two-part photo caption (place – city): on phones only the place fits */
+@media (max-width: 640px) { .cap-dash, .cap-city { display: none; } }
 .lang__alt { color: var(--ink); text-decoration: none; padding: 6px 10px; border: 2px solid var(--ink); border-radius: var(--r); background: var(--card); box-shadow: -3px 3px 0 var(--ink); transition: transform .15s var(--ease), box-shadow .15s var(--ease); }
 .lang__alt:hover { transform: translate(2px, -2px); box-shadow: -5px 5px 0 var(--ink); }
 .nav .wrap { gap: 24px; }
