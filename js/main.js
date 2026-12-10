@@ -1,4 +1,7 @@
 // מסלול חדש — site script: mobile menu, footer year, enquiry form.
+// Pages with <html lang="en"> get the English strings: T('עברית', 'English').
+const EN = document.documentElement.lang === 'en';
+const T = (he, en) => (EN ? en : he);
 (function () {
   const nav = document.querySelector('.nav');
   const toggle = document.querySelector('.nav__toggle');
@@ -6,7 +9,7 @@
     toggle.addEventListener('click', () => {
       const open = nav.classList.toggle('is-open');
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'סגירת התפריט' : 'פתיחת התפריט');
+      toggle.setAttribute('aria-label', open ? T('סגירת התפריט', 'Close the menu') : T('פתיחת התפריט', 'Open the menu'));
       document.body.style.overflow = open ? 'hidden' : '';
     });
     nav.querySelectorAll('.nav__links a').forEach(a => a.addEventListener('click', () => {
@@ -28,34 +31,34 @@
       form.querySelectorAll('[required]').forEach(field => {
         const err = form.querySelector('#' + field.id + '-error');
         let msg = '';
-        if (!field.value.trim()) msg = 'נא למלא ' + field.dataset.name;
-        else if (field.type === 'email' && !/^\S+@\S+\.\S+$/.test(field.value)) msg = 'נא לכתוב כתובת מייל תקינה, עם @';
-        else if (field.type === 'tel' && field.value.replace(/\D/g, '').length < 9) msg = 'נא לכתוב מספר טלפון מלא';
+        if (!field.value.trim()) msg = T('נא למלא ', 'Please fill in ') + field.dataset.name;
+        else if (field.type === 'email' && !/^\S+@\S+\.\S+$/.test(field.value)) msg = T('נא לכתוב כתובת מייל תקינה, עם @', 'Please enter a valid email address, with @');
+        else if (field.type === 'tel' && field.value.replace(/\D/g, '').length < 9) msg = T('נא לכתוב מספר טלפון מלא', 'Please enter a full phone number');
         field.setAttribute('aria-invalid', msg ? 'true' : 'false');
         if (err) err.textContent = msg;
         if (msg) { bad++; firstBad = firstBad || field; }
       });
-      if (bad) { status.textContent = bad === 1 ? 'יש שדה אחד לתיקון' : 'יש ' + bad + ' שדות לתיקון'; firstBad.focus(); return; }
+      if (bad) { status.textContent = bad === 1 ? T('יש שדה אחד לתיקון', 'One field needs fixing') : T('יש ' + bad + ' שדות לתיקון', bad + ' fields need fixing'); firstBad.focus(); return; }
 
       const data = Object.fromEntries(new FormData(form));
       const endpoint = form.dataset.endpoint;
       if (endpoint) {
-        status.textContent = 'שולחים…';
+        status.textContent = T('שולחים…', 'Sending…');
         try {
           const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
           if (!res.ok) throw new Error();
-          status.textContent = 'הפנייה נשלחה. נחזור אליכם תוך יום עבודה.';
+          status.textContent = T('הפנייה נשלחה. נחזור אליכם תוך יום עבודה.', 'Sent. We will get back to you within one working day.');
           form.reset();
-        } catch { status.textContent = 'השליחה לא הצליחה. אפשר להתקשר או לשלוח וואטסאפ.'; }
+        } catch { status.textContent = T('השליחה לא הצליחה. אפשר להתקשר או לשלוח וואטסאפ.', 'Sending failed. You can call us or send a WhatsApp message.'); }
         return;
       }
       const lines = Object.entries(data).filter(([k]) => k !== 'consent').map(([k, v]) => {
         const label = form.querySelector('[name="' + k + '"]')?.dataset.name || k;
         return label + ': ' + v;
       });
-      const subject = form.dataset.subject || 'פנייה מהאתר';
+      const subject = form.dataset.subject || T('פנייה מהאתר', 'Enquiry from the website');
       location.href = 'mailto:newmaslul@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
-      status.textContent = 'נפתחה הודעת מייל מוכנה. נשאר רק ללחוץ "שליחה".';
+      status.textContent = T('נפתחה הודעת מייל מוכנה. נשאר רק ללחוץ "שליחה".', 'An email is ready in your mail app. Just press "Send".');
     });
   });
   // Framed videos: a pause/play button, and no autoplay for people who prefer reduced motion.
@@ -64,7 +67,7 @@
   document.querySelectorAll('.photo--video').forEach(box => {
     const v = box.querySelector('video'), b = box.querySelector('.video-toggle');
     if (!v || !b) return;
-    const sync = () => { const p = v.paused; b.innerHTML = p ? playIcon : pauseIcon; b.setAttribute('aria-label', p ? 'הפעלת הסרטון' : 'עצירת הסרטון'); };
+    const sync = () => { const p = v.paused; b.innerHTML = p ? playIcon : pauseIcon; b.setAttribute('aria-label', p ? T('הפעלת הסרטון', 'Play the video') : T('עצירת הסרטון', 'Pause the video')); };
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) v.pause();
     b.addEventListener('click', () => { if (v.paused) v.play(); else v.pause(); });
     v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
@@ -76,13 +79,13 @@
     b.addEventListener('click', () => {
       const paused = target.classList.toggle('is-paused');
       b.setAttribute('aria-pressed', String(paused));
-      b.textContent = paused ? 'הפעלת התנועה' : 'עצירת התנועה';
+      b.textContent = paused ? T('הפעלת התנועה', 'Resume the motion') : T('עצירת התנועה', 'Pause the motion');
     });
   });
   // YouTube background videos: pausing unloads the player and shows the still photo behind it
   document.querySelectorAll('[data-yt-toggle]').forEach(b => {
     const box = b.closest('.photo--yt'), f = box.querySelector('iframe'), src = f.getAttribute('src');
-    const sync = () => { const p = box.classList.contains('is-paused'); b.innerHTML = p ? playIcon : pauseIcon; b.setAttribute('aria-label', p ? 'הפעלת הסרטון' : 'עצירת הסרטון'); };
+    const sync = () => { const p = box.classList.contains('is-paused'); b.innerHTML = p ? playIcon : pauseIcon; b.setAttribute('aria-label', p ? T('הפעלת הסרטון', 'Play the video') : T('עצירת הסרטון', 'Pause the video')); };
     b.addEventListener('click', () => {
       const p = box.classList.toggle('is-paused');
       f.setAttribute('src', p ? 'about:blank' : src);
@@ -243,11 +246,11 @@
   const KEY = 'maslul-a11y';
   const root = document.documentElement;
   const opts = [
-    ['contrast', 'ניגודיות גבוהה'],
-    ['gray', 'גווני אפור'],
-    ['links', 'הדגשת קישורים'],
-    ['font', 'גופן קריא'],
-    ['still', 'עצירת אנימציות'],
+    ['contrast', T('ניגודיות גבוהה', 'High contrast')],
+    ['gray', T('גווני אפור', 'Grayscale')],
+    ['links', T('הדגשת קישורים', 'Highlight links')],
+    ['font', T('גופן קריא', 'Readable font')],
+    ['still', T('עצירת אנימציות', 'Stop animations')],
   ];
   const sizes = [100, 115, 130, 150];
   let s = {};
@@ -268,18 +271,19 @@
   const wrap = document.createElement('div');
   wrap.className = 'a11y';
   wrap.innerHTML =
-    '<button type="button" class="a11y__btn" aria-expanded="false" aria-controls="a11y-panel" aria-label="תפריט נגישות">' + icon + '</button>' +
-    '<div class="a11y__panel" id="a11y-panel" role="region" aria-label="הגדרות נגישות" hidden>' +
-      '<div class="a11y__head"><b>נגישות</b><button type="button" class="a11y__close" aria-label="סגירת תפריט הנגישות">✕</button></div>' +
-      '<div class="a11y__size" role="group" aria-label="גודל טקסט"><span>גודל טקסט</span>' +
-        '<button type="button" data-size="-1" aria-label="הקטנת טקסט">א-</button>' +
+    '<button type="button" class="a11y__btn" aria-expanded="false" aria-controls="a11y-panel" aria-label="' + T('תפריט נגישות', 'Accessibility menu') + '">' + icon + '</button>' +
+    '<div class="a11y__panel" id="a11y-panel" role="region" aria-label="' + T('הגדרות נגישות', 'Accessibility settings') + '" hidden>' +
+      '<div class="a11y__head"><b>' + T('נגישות', 'Accessibility') + '</b><button type="button" class="a11y__close" aria-label="' + T('סגירת תפריט הנגישות', 'Close the accessibility menu') + '">✕</button></div>' +
+      '<div class="a11y__size" role="group" aria-label="' + T('גודל טקסט', 'Text size') + '"><span>' + T('גודל טקסט', 'Text size') + '</span>' +
+        '<button type="button" data-size="-1" aria-label="' + T('הקטנת טקסט', 'Smaller text') + '">' + T('א-', 'A-') + '</button>' +
         '<output aria-live="polite"></output>' +
-        '<button type="button" data-size="1" aria-label="הגדלת טקסט">א+</button></div>' +
+        '<button type="button" data-size="1" aria-label="' + T('הגדלת טקסט', 'Larger text') + '">' + T('א+', 'A+') + '</button></div>' +
       opts.map(([k, l]) => '<button type="button" class="a11y__opt" data-opt="' + k + '" aria-pressed="false">' + l + '</button>').join('') +
-      '<button type="button" class="a11y__reset">איפוס הגדרות</button>' +
+      '<button type="button" class="a11y__reset">' + T('איפוס הגדרות', 'Reset settings') + '</button>' +
       '<a class="a11y__link" href="accessibility.html">הצהרת נגישות</a>' +
     '</div>';
   document.body.appendChild(wrap);
+  if (EN) { const l = wrap.querySelector('.a11y__link'); l.href = '/en/accessibility.html'; l.textContent = 'Accessibility statement'; }
 
   const btn = wrap.querySelector('.a11y__btn');
   const panel = wrap.querySelector('.a11y__panel');

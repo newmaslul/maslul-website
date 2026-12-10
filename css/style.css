@@ -651,3 +651,40 @@ html.a11y-contrast img, html.a11y-contrast video { background-color: transparent
 .split--media-wide { grid-template-columns: 1fr 1.6fr; gap: 56px; }
 .split--media-wide .photo.photo--video { aspect-ratio: 16 / 9; transform: rotate(-1deg); }
 @media (max-width: 900px) { .split--media-wide { grid-template-columns: 1fr; } }
+
+/* ---------- Language switcher (עברית / English) ---------- */
+.lang { display: flex; align-items: center; gap: 6px; flex-shrink: 0; font-weight: 700; font-size: 16px; white-space: nowrap; }
+.lang__cur { color: var(--muted); }
+.lang__sep { color: var(--muted); opacity: .6; }
+.lang__alt { color: var(--ink); text-decoration: none; padding: 6px 10px; border: 2px solid var(--ink); border-radius: var(--r); background: var(--card); box-shadow: -3px 3px 0 var(--ink); transition: transform .15s var(--ease), box-shadow .15s var(--ease); }
+.lang__alt:hover { transform: translate(2px, -2px); box-shadow: -5px 5px 0 var(--ink); }
+.nav .wrap { gap: 24px; }
+@media (max-width: 1023px) { .nav .wrap { gap: 14px; } }
+@media (max-width: 640px) {
+  .lang { margin-inline-start: auto; font-size: 15px; }
+  .nav .lang + .nav__toggle { margin-inline-start: 0; }
+}
+/* smaller screens: just the button for the other language */
+@media (max-width: 1279px) { .lang__cur, .lang__sep { display: none; } }
+.nav .btn { white-space: nowrap; }
+@media (max-width: 1150px) and (min-width: 1024px) { .nav__links { gap: 20px; } .nav .wrap { gap: 18px; } }
+@media (max-width: 360px) { .nav .wrap { gap: 8px; } .lang__alt { padding: 4px 7px; } .brand { gap: 8px; } .brand b { font-size: 21px; } }
+
+/* ---------- English pages: left-to-right layout ---------- */
+[dir="ltr"] .hl { background-position: left; }
+[dir="ltr"] .nav__links a { background-position: left; }
+[dir="ltr"] .link { background-position: left bottom; }
+[dir="ltr"] .eyebrow { transform-origin: left; }
+[dir="ltr"] .btn:hover svg, [dir="ltr"] .area:hover .area__more svg { transform: translateX(4px); }
+[dir="ltr"] .has-sub > a::before { float: right; }
+[dir="ltr"] th, [dir="ltr"] td { text-align: left; padding: 16px 0 16px 14px; }
+/* the collage keeps its physical layout, so in LTR the top-right polaroid's caption must sit right, clear of the bottom one */
+[dir="ltr"] .board:not(.board--duo) .pol--1 figcaption { text-align: right; }
+[dir="ltr"] .wa__note { box-shadow: 4px 4px 0 var(--ink); }
+[dir="ltr"] .lang__alt { box-shadow: 3px 3px 0 var(--ink); }
+[dir="ltr"] .lang__alt:hover { box-shadow: 5px 5px 0 var(--ink); }
+@media (max-width: 1023px) { [dir="ltr"] .nav.is-open .sub { padding: 0 0 0 20px; } }
+@media (max-width: 640px) { [dir="ltr"] .spiral__axis { animation-name: strip-scroll-ltr; } }
+@keyframes strip-scroll-ltr { to { transform: translateX(-50%); } }
+/* the Latin display font runs wider than the Hebrew one: keep the hero headline in proportion */
+[dir="ltr"] .hero h1 { letter-spacing: -.01em; }
