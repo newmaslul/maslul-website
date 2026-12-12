@@ -521,6 +521,13 @@ td b { font: 900 22px var(--f-display); }
 .section--dark .roster li { border-bottom-color: rgba(244, 236, 218, .25); }
 .section--dark .roster span, .section--dark .roster--docs b::after, .section--dark .roster li > a:hover { color: var(--hl); }
 .section--dark .note-box a { color: var(--on-green); }
+/* bank transfer details (donate page): plain, easy-to-copy digits */
+.bank { margin-top: 56px; }
+.bank dl { margin: 0 0 16px; }
+.bank dl > div { display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: baseline; padding: 10px 0; border-bottom: 2px dashed rgba(244, 236, 218, .25); }
+.bank dt { color: var(--on-green-muted); }
+.bank dd { margin: 0; font-weight: 700; font-size: 19px; font-variant-numeric: lining-nums tabular-nums; }
+@media (max-width: 640px) { .bank dl > div { grid-template-columns: 104px 1fr; gap: 12px; } }
 /* longer polaroid captions (e.g. two names) stay on one line */
 .pol figcaption.cap-sm { font-size: 24px; white-space: nowrap; }
 /* a long polaroid caption: up to two lines, with room for them under the photo */
