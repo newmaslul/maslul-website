@@ -523,6 +523,12 @@ td b { font: 900 22px var(--f-display); }
 .section--dark .note-box a { color: var(--on-green); }
 /* longer polaroid captions (e.g. two names) stay on one line */
 .pol figcaption.cap-sm { font-size: 24px; white-space: nowrap; }
+/* a long polaroid caption: up to two lines, with room for them under the photo */
+.pol figcaption.cap-long { font-size: 24px; text-wrap: balance; }
+.pol:has(.cap-long) { padding-bottom: 64px; z-index: 3; }
+.pol:has(.cap-long) ~ .stamp { z-index: 4; }
+@media (max-width: 640px) { .pol figcaption.cap-long { font-size: 20px; } .pol:has(.cap-long) { padding-bottom: 54px; } }
+@media (max-width: 640px) { .pol figcaption.cap-sm.cap-tight { font-size: 18px; inset-inline: 10px; } }
 .cap-narrow { display: none; }
 @media (max-width: 640px) { .pol figcaption.cap-sm { font-size: 22px; } .cap-wide { display: none; } .cap-narrow { display: inline; } }
 /* phones: the top-right polaroid sits above the bottom one, so its caption is never covered */
