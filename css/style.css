@@ -516,6 +516,11 @@ td b { font: 900 22px var(--f-display); }
 .board:not(.board--duo) .pol--2 figcaption { text-align: left; }
 /* a docs row without a file (e.g. supplier number): no link arrow */
 .roster--docs li:not(:has(a)) b::after { content: none; }
+/* rosters on a dark section (donate page) */
+.section--dark .roster { border-top-color: var(--on-green-muted); }
+.section--dark .roster li { border-bottom-color: rgba(244, 236, 218, .25); }
+.section--dark .roster span, .section--dark .roster--docs b::after, .section--dark .roster li > a:hover { color: var(--hl); }
+.section--dark .note-box a { color: var(--on-green); }
 /* longer polaroid captions (e.g. two names) stay on one line */
 .pol figcaption.cap-sm { font-size: 24px; white-space: nowrap; }
 .cap-narrow { display: none; }
