@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=20261212">
+  <link rel="stylesheet" href="/css/style.css?v=20261217">
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VTZ7Q4C9XW"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VTZ7Q4C9XW');</script>
@@ -106,11 +106,14 @@
         <span class="eyebrow">Donate</span>
         <h2>Want to join the path?</h2>
         <p class="cta__lead">Write to us and we'll send you a secure donation link, for any amount. Every donation receives a receipt for a tax credit in Israel under Section 46.</p>
+        <label class="consent donate-consent"><input type="checkbox" id="donate-consent"> <span>I have read and agree to the <a href="terms.html" target="_blank">donation terms</a> and the <a href="privacy.html#donations" target="_blank">privacy policy</a>, and I am 18 or older.</span></label>
+        <p class="donate-consent__msg" id="donate-consent-msg" role="alert" hidden>To continue to the donation, please tick the box.</p>
         <div class="btn-row">
           <!-- TODO: replace with the association's Morning payment page link once received -->
           <a class="btn btn--primary" data-donate href="https://api.whatsapp.com/send?phone=972528501313&amp;text=Hello%2C%20I'd%20like%20to%20donate%20to%20the%20New%20Maslul%20association" target="_blank" rel="noopener">I'd like to donate</a>
           <a class="link" style="color:var(--on-green)" href="mailto:newmaslul@gmail.com">Or email us</a>
         </div>
+        <p class="donate-contact">Questions about donating: <a href="tel:+972528501313">+972-52-850-1313</a> · <a href="mailto:newmaslul@gmail.com">newmaslul@gmail.com</a> · 8 Pnina St., Gedera, Israel</p>
         <div class="note-box bank" id="bank">
           <h3>More ways to give: bank transfer</h3>
           <dl>
@@ -132,12 +135,17 @@
           <li><b>New Maslul association</b><span>Registered nonprofit (amuta), no. 580648673</span></li>
           <li><a href="/docs/section-46.pdf" target="_blank" rel="noopener"><b>Section 46 certificate</b><span>Donations eligible for a tax credit in Israel, valid until 2028 (Hebrew)</span></a></li>
           <li><a href="/docs/nihul-takin-2026.pdf" target="_blank" rel="noopener"><b>Certificate of proper management</b><span>2026, Registrar of Associations (Hebrew)</span></a></li>
-          <li><b>Address</b><span>8 Pnina St., Gedera, Israel</span></li>
+          <li class="roster__plain"><a href="tel:+972528501313"><b>Phone for donation questions</b><span>+972-52-850-1313</span></a></li>
+          <li class="roster__plain"><a href="mailto:newmaslul@gmail.com"><b>Email</b><span>newmaslul@gmail.com</span></a></li>
+          <li class="roster__plain"><b>Address</b><span>8 Pnina St., Gedera, Israel</span></li>
+          <li><a href="terms.html"><b>Donation terms</b><span>Who can donate, receipts and cancellation</span></a></li>
+          <li><a href="privacy.html#donations"><b>Privacy policy</b><span>How donor information is stored</span></a></li>
         </ul>
         <p class="muted" style="margin-top:16px">All reports and certificates: <a href="about.html#docs">Transparency on the About page</a></p>
       </div>
     </div>
   </section>
+  <script src="/js/donate.js" defer></script>
 </main>
 
 <footer class="footer">
@@ -156,7 +164,7 @@
       <div><h3>The association</h3><ul><li><a href="about.html">About</a></li><li><a href="about.html#team">Our team</a></li><li><a href="about.html#docs">Reports and certificates</a></li><li><a href="donate.html">Donate</a></li><li><a href="index.html#voices">Testimonials</a></li><li><a href="accessibility.html">Accessibility statement</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="/" hreflang="he" lang="he">האתר בעברית</a></li></ul></div>
       <div><h3>Get in touch</h3><ul><li><a href="tel:+972544221337">Ruli · +972-54-422-1337</a></li><li><a href="tel:+972544225112">Ronen · +972-54-422-5112</a></li><li><a href="mailto:newmaslul@gmail.com">newmaslul@gmail.com</a></li><li>8 Pnina St., Gedera, Israel</li></ul></div>
     </div>
-    <div class="footer__legal"><span>© <span data-year>2026</span> New Maslul, a registered nonprofit association (580648673). All rights reserved. · <a href="accessibility.html">Accessibility statement</a> · <a href="privacy.html">Privacy policy</a></span><span>Choose · Believe · Succeed</span></div>
+    <div class="footer__legal"><span>© <span data-year>2026</span> New Maslul, a registered nonprofit association (580648673). All rights reserved. · <a href="accessibility.html">Accessibility statement</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Donation terms</a></span><span>Choose · Believe · Succeed</span></div>
   </div>
 </footer>
 

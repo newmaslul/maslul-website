@@ -75,17 +75,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://newmaslul.co.il/en/about"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://newmaslul.co.il/about"/>
   </url>
-  <url><loc>https://newmaslul.co.il/donate</loc><lastmod>2026-12-12</lastmod>
+  <url><loc>https://newmaslul.co.il/donate</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="he" href="https://newmaslul.co.il/donate"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://newmaslul.co.il/en/donate"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://newmaslul.co.il/donate"/>
+  </url>
+  <url><loc>https://newmaslul.co.il/terms</loc><lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://newmaslul.co.il/terms"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newmaslul.co.il/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newmaslul.co.il/terms"/>
   </url>
   <url><loc>https://newmaslul.co.il/accessibility</loc><lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="he" href="https://newmaslul.co.il/accessibility"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://newmaslul.co.il/en/accessibility"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://newmaslul.co.il/accessibility"/>
   </url>
-  <url><loc>https://newmaslul.co.il/privacy</loc><lastmod>2026-12-10</lastmod>
+  <url><loc>https://newmaslul.co.il/privacy</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="he" href="https://newmaslul.co.il/privacy"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://newmaslul.co.il/en/privacy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://newmaslul.co.il/privacy"/>
@@ -165,17 +170,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://newmaslul.co.il/en/about"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://newmaslul.co.il/about"/>
   </url>
-  <url><loc>https://newmaslul.co.il/en/donate</loc><lastmod>2026-12-12</lastmod>
+  <url><loc>https://newmaslul.co.il/en/donate</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="he" href="https://newmaslul.co.il/donate"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://newmaslul.co.il/en/donate"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://newmaslul.co.il/donate"/>
+  </url>
+  <url><loc>https://newmaslul.co.il/en/terms</loc><lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://newmaslul.co.il/terms"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newmaslul.co.il/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newmaslul.co.il/terms"/>
   </url>
   <url><loc>https://newmaslul.co.il/en/accessibility</loc><lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="he" href="https://newmaslul.co.il/accessibility"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://newmaslul.co.il/en/accessibility"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://newmaslul.co.il/accessibility"/>
   </url>
-  <url><loc>https://newmaslul.co.il/en/privacy</loc><lastmod>2026-12-10</lastmod>
+  <url><loc>https://newmaslul.co.il/en/privacy</loc><lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="he" href="https://newmaslul.co.il/privacy"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://newmaslul.co.il/en/privacy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://newmaslul.co.il/privacy"/>
