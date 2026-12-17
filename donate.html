@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261212">
+  <link rel="stylesheet" href="css/style.css?v=20261217">
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VTZ7Q4C9XW"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VTZ7Q4C9XW');</script>
@@ -106,11 +106,14 @@
         <span class="eyebrow">לתרומה</span>
         <h2>רוצים להצטרף למסלול?</h2>
         <p class="cta__lead">כתבו לנו ונשלח לכם קישור מאובטח לתרומה, בכל סכום. על כל תרומה תקבלו קבלה לזיכוי ממס לפי סעיף 46.</p>
+        <label class="consent donate-consent"><input type="checkbox" id="donate-consent"> <span>קראתי ואני מסכים/ה ל<a href="terms.html" target="_blank">תקנון התרומות</a> ול<a href="privacy.html#donations" target="_blank">מדיניות הפרטיות</a>, ואני בן/בת 18 ומעלה.</span></label>
+        <p class="donate-consent__msg" id="donate-consent-msg" role="alert" hidden>כדי להמשיך לתרומה, סמנו את תיבת האישור.</p>
         <div class="btn-row">
           <!-- TODO: להחליף בקישור לדף התשלום במערכת מורנינג כשיתקבל מהעמותה -->
           <a class="btn btn--primary" data-donate href="https://api.whatsapp.com/send?phone=972528501313&amp;text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%AA%D7%A8%D7%95%D7%9D%20%D7%9C%D7%A2%D7%9E%D7%95%D7%AA%D7%AA%20%D7%9E%D7%A1%D7%9C%D7%95%D7%9C%20%D7%97%D7%93%D7%A9" target="_blank" rel="noopener">אני רוצה לתרום</a>
           <a class="link" style="color:var(--on-green)" href="mailto:newmaslul@gmail.com">או כתבו לנו במייל</a>
         </div>
+        <p class="donate-contact">לשאלות על תרומה: <a href="tel:0528501313" dir="ltr">052-8501313</a> · <a href="mailto:newmaslul@gmail.com">newmaslul@gmail.com</a> · פנינה 8, גדרה</p>
         <div class="note-box bank" id="bank">
           <h3>עוד דרכים לתרום: העברה בנקאית</h3>
           <dl>
@@ -131,12 +134,17 @@
           <li><b>עמותת מסלול חדש להצלחה</b><span>עמותה רשומה, ע״ר 580648673</span></li>
           <li><a href="docs/section-46.pdf" target="_blank" rel="noopener"><b>אישור סעיף 46</b><span>תרומות מוכרות לזיכוי ממס, בתוקף עד 2028</span></a></li>
           <li><a href="docs/nihul-takin-2026.pdf" target="_blank" rel="noopener"><b>אישור ניהול תקין</b><span>2026, רשם העמותות</span></a></li>
-          <li><b>כתובת</b><span>פנינה 8, גדרה</span></li>
+          <li class="roster__plain"><a href="tel:0528501313"><b>טלפון לבירורים על תרומה</b><span><bdi dir="ltr">052-8501313</bdi></span></a></li>
+          <li class="roster__plain"><a href="mailto:newmaslul@gmail.com"><b>מייל</b><span>newmaslul@gmail.com</span></a></li>
+          <li class="roster__plain"><b>כתובת</b><span>פנינה 8, גדרה</span></li>
+          <li><a href="terms.html"><b>תקנון תרומות</b><span>מי רשאי לתרום, קבלות ותנאי ביטול</span></a></li>
+          <li><a href="privacy.html#donations"><b>מדיניות פרטיות</b><span>איך נשמר המידע על התורמים</span></a></li>
         </ul>
         <p class="muted" style="margin-top:16px">לכל הדוחות והאישורים: <a href="about.html#docs">שקיפות בעמוד אודות</a></p>
       </div>
     </div>
   </section>
+  <script src="js/donate.js" defer></script>
 </main>
 
 <footer class="footer">
@@ -155,7 +163,7 @@
       <div><h3>העמותה</h3><ul><li><a href="about.html">אודות</a></li><li><a href="about.html#team">הצוות</a></li><li><a href="about.html#docs">דוחות ואישורים</a></li><li><a href="donate.html">תרומה לעמותה</a></li><li><a href="index.html#voices">ממליצים</a></li><li><a href="https://newmaslul.co.il" target="_blank" rel="noopener">האתר הקודם</a></li><li><a href="accessibility.html">הצהרת נגישות</a></li><li><a href="privacy.html">מדיניות פרטיות</a></li></ul></div>
       <div><h3>יצירת קשר</h3><ul><li><a href="tel:0544221337">רולי · 054-4221337</a></li><li><a href="tel:0544225112">רונן · 054-4225112</a></li><li><a href="mailto:newmaslul@gmail.com">newmaslul@gmail.com</a></li><li>פנינה 8, גדרה</li></ul></div>
     </div>
-    <div class="footer__legal"><span>© <span data-year>2026</span> עמותת מסלול חדש להצלחה (ע״ר 580648673). כל הזכויות שמורות. · <a href="accessibility.html">הצהרת נגישות</a> · <a href="privacy.html">מדיניות פרטיות</a></span><span>לבחור · להאמין · להצליח</span></div>
+    <div class="footer__legal"><span>© <span data-year>2026</span> עמותת מסלול חדש להצלחה (ע״ר 580648673). כל הזכויות שמורות. · <a href="accessibility.html">הצהרת נגישות</a> · <a href="privacy.html">מדיניות פרטיות</a> · <a href="terms.html">תקנון תרומות</a></span><span>לבחור · להאמין · להצליח</span></div>
   </div>
 </footer>
 
