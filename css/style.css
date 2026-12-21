@@ -547,6 +547,8 @@ td b { font: 900 22px var(--f-display); }
 .photo--yt .video-toggle { z-index: 2; }
 .photo--yt.is-paused iframe { display: none; }
 @media (prefers-reduced-motion: reduce) { .motion-toggle, .photo--yt .video-toggle { display: none; } }
+/* No video for reduced motion: the text link to it stays */
+@media (prefers-reduced-motion: reduce) { .split .photo--yt { display: none; } .split--media-wide:has(.photo--yt) { grid-template-columns: 1fr; } }
 /* legal pages: accessibility statement, privacy policy */
 .legal__wrap { max-width: 820px; }
 .legal h1 { font-size: clamp(36px, 5vw, 56px); margin: 8px 0 6px; }
