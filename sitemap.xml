@@ -15,10 +15,25 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://newmaslul.co.il/en/elementary"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://newmaslul.co.il/elementary"/>
   </url>
-  <url><loc>https://newmaslul.co.il/secondary</loc><lastmod>2026-12-10</lastmod>
+  <url><loc>https://newmaslul.co.il/secondary</loc><lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="he" href="https://newmaslul.co.il/secondary"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://newmaslul.co.il/en/secondary"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://newmaslul.co.il/secondary"/>
+  </url>
+  <url><loc>https://newmaslul.co.il/new-maslul</loc><lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://newmaslul.co.il/new-maslul"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newmaslul.co.il/en/new-maslul"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newmaslul.co.il/new-maslul"/>
+  </url>
+  <url><loc>https://newmaslul.co.il/running-safe</loc><lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://newmaslul.co.il/running-safe"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newmaslul.co.il/en/running-safe"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newmaslul.co.il/running-safe"/>
+  </url>
+  <url><loc>https://newmaslul.co.il/meaningful-service</loc><lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://newmaslul.co.il/meaningful-service"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newmaslul.co.il/en/meaningful-service"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newmaslul.co.il/meaningful-service"/>
   </url>
   <url><loc>https://newmaslul.co.il/workshops</loc><lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="he" href="https://newmaslul.co.il/workshops"/>
@@ -110,10 +125,25 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://newmaslul.co.il/en/elementary"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://newmaslul.co.il/elementary"/>
   </url>
-  <url><loc>https://newmaslul.co.il/en/secondary</loc><lastmod>2026-12-10</lastmod>
+  <url><loc>https://newmaslul.co.il/en/secondary</loc><lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="he" href="https://newmaslul.co.il/secondary"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://newmaslul.co.il/en/secondary"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://newmaslul.co.il/secondary"/>
+  </url>
+  <url><loc>https://newmaslul.co.il/en/new-maslul</loc><lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://newmaslul.co.il/new-maslul"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newmaslul.co.il/en/new-maslul"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newmaslul.co.il/new-maslul"/>
+  </url>
+  <url><loc>https://newmaslul.co.il/en/running-safe</loc><lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://newmaslul.co.il/running-safe"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newmaslul.co.il/en/running-safe"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newmaslul.co.il/running-safe"/>
+  </url>
+  <url><loc>https://newmaslul.co.il/en/meaningful-service</loc><lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://newmaslul.co.il/meaningful-service"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newmaslul.co.il/en/meaningful-service"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newmaslul.co.il/meaningful-service"/>
   </url>
   <url><loc>https://newmaslul.co.il/en/workshops</loc><lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="he" href="https://newmaslul.co.il/workshops"/>
